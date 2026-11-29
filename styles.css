@@ -5,17 +5,17 @@
    Tipografía: Aller (titulares, itálica) + Lato (texto y datos).
    ============================================ */
 
-/* Aller: se carga si los archivos existen en assets/fonts/ */
+/* Aller (Dalton Maag, licencia gratuita: archivos originales sin modificar, ver assets/fonts) */
 @font-face {
     font-family: 'Aller';
-    src: url('assets/fonts/Aller_BdIt.woff2') format('woff2'), url('assets/fonts/Aller_BdIt.ttf') format('truetype');
+    src: url('assets/fonts/Aller_BdIt.ttf') format('truetype');
     font-weight: 700;
     font-style: italic;
     font-display: swap;
 }
 @font-face {
     font-family: 'Aller';
-    src: url('assets/fonts/Aller_It.woff2') format('woff2'), url('assets/fonts/Aller_It.ttf') format('truetype');
+    src: url('assets/fonts/Aller_It.ttf') format('truetype');
     font-weight: 400;
     font-style: italic;
     font-display: swap;
