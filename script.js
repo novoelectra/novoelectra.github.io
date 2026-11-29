@@ -5,8 +5,22 @@
 console.log('🔍 Script.js cargado...');
 
 // CONFIGURACIÓN ADMIN
-const ADMIN_PASSWORD = 'novo2026';
+// La contraseña NO se guarda aquí: solo su huella cifrada (PBKDF2-SHA256).
+// Para cambiarla, ejecuta: tools/cambiar-contrasena-admin.ps1
+const ADMIN_SALT = '13c868d7fbf78d55a7b1b09df9779721';
+const ADMIN_HASH = 'eb802b97634e3cdc373714bea3fe5f199b1c592236c365238bb2996112d377e9';
+const ADMIN_ITERATIONS = 200000;
 const ADMIN_URL = 'admin/index.html';
+
+async function hashAdminPassword(password) {
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits(
+    { name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode(ADMIN_SALT), iterations: ADMIN_ITERATIONS },
+    key, 256
+  );
+  return Array.from(new Uint8Array(bits)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
 
 // ============================================
 // MENÚ MÓVIL
@@ -134,13 +148,20 @@ if (logo) {
   // Login form
   const loginForm = document.getElementById('adminLoginForm');
   if (loginForm) {
-    loginForm.addEventListener('submit', (e) => {
+    loginForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      console.log('🔑 Intentando login...');
-      
+
       const password = passwordField.value;
-      
-      if (password === ADMIN_PASSWORD) {
+      let ok = false;
+      if (ADMIN_HASH && ADMIN_SALT && window.crypto && crypto.subtle) {
+        try {
+          ok = (await hashAdminPassword(password)) === ADMIN_HASH;
+        } catch (err) {
+          console.error('Error verificando contraseña:', err);
+        }
+      }
+
+      if (ok) {
         console.log('✅ Contraseña correcta!');
         sessionStorage.setItem('novo_admin', 'true');
         console.log('✅ Sesión guardada:', sessionStorage.getItem('novo_admin'));
