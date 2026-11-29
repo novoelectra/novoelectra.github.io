@@ -37,12 +37,12 @@ function renderProducts(lista) {
   
   grid.innerHTML = lista.map(p => `
     <div class="product-card">
-      <img src="${p.imagen}" alt="${p.nombre}" onerror="this.src='https://via.placeholder.com/300?text=Sin+Imagen'">
+      <img src="${p.imagen}" alt="${p.nombre}" onerror="this.onerror=null; this.style.visibility='hidden'">
       <h3>${p.nombre}</h3>
       <p class="descripcion">${p.descripcion || ''}</p>
       <p class="precio">$${parseFloat(p.precio).toFixed(2)}</p>
       <p class="stock ${p.stock > 0 ? 'disponible' : 'agotado'}">
-        ${p.stock > 0 ? `✓ Stock: ${p.stock}` : '✗ Agotado'}
+        ${p.stock > 0 ? `Disponibles: ${p.stock}` : 'Agotado'}
       </p>
       <button class="btn-add" 
               data-id="${p.id}" 
@@ -143,7 +143,7 @@ function renderCart() {
         <button onclick="updateQuantity('${item.id}', -1)">-</button>
         <span>${item.quantity}</span>
         <button onclick="updateQuantity('${item.id}', 1)">+</button>
-        <button onclick="removeItem('${item.id}')" class="btn-delete">🗑️</button>
+        <button onclick="removeItem('${item.id}')" class="btn-delete" aria-label="Quitar del carrito">✕</button>
       </div>
     </div>
   `).join('');

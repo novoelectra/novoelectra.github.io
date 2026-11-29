@@ -3,31 +3,43 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Novoelectra Tienda | Productos</title>
-  <link rel="icon" type="image/png" href="../assets/logo-ne-amarillo.png">
+  <meta name="theme-color" content="#0E1B24">
+  <title>Tienda | Novoelectra</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/marca/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/marca/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/marca/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="tienda.css">
 </head>
-<body>
+<body class="tienda">
   <!-- Navbar -->
   <nav class="navbar">
     <div class="container">
-      <a href="../index.html" class="nav-brand">
-        <img src="../assets/logo-ne-blanco.png" alt="Novoelectra" style="height: 40px;">
-        <span>← Volver</span>
+      <a href="../index.html" class="nav-brand" aria-label="Volver al inicio de Novoelectra">
+        <img src="../assets/marca/logo-solar.svg" alt="Novoelectra" class="nav-logo">
       </a>
-      <div class="cart-icon" id="cartBtn" style="cursor: pointer; color: white;">
-        🛒 Carrito <span id="cartCount">0</span>
+      <div class="tienda-nav">
+        <a href="../index.html" class="tienda-volver">← Inicio</a>
+        <button class="cart-btn" id="cartBtn" type="button">
+          Carrito <span id="cartCount">0</span>
+        </button>
       </div>
     </div>
   </nav>
 
   <!-- Catálogo -->
-  <main class="container" style="padding-top: 100px;">
-    <h1 style="color: #1e3a8a; margin-bottom: 2rem;">Nuestros Productos</h1>
-    
+  <main class="container tienda-main">
+    <header class="section-header align-left">
+      <p class="section-index">Tienda</p>
+      <h1 class="section-title">Nuestros productos</h1>
+      <p class="section-subtitle">Añade lo que necesitas al carrito y envíanos el pedido por WhatsApp.</p>
+    </header>
+
     <!-- Filtros -->
-    <div class="filtros" style="margin-bottom: 2rem;">
+    <div class="filtros">
       <button class="filtro-btn active" data-categoria="todos">Todos</button>
       <button class="filtro-btn" data-categoria="Cables">Cables</button>
       <button class="filtro-btn" data-categoria="Protección">Protección</button>
@@ -42,16 +54,16 @@
   <!-- Modal Carrito -->
   <div id="cartModal" class="modal">
     <div class="modal-content">
-      <h3 style="color: #1e3a8a;">🛒 Tu Carrito</h3>
+      <h3 class="cart-title">Tu carrito</h3>
       <div id="cartItems"></div>
-      <div class="cart-total" style="margin: 1rem 0; font-size: 1.5rem; font-weight: bold; color: #1e3a8a;">
+      <div class="cart-total">
         Total: $<span id="cartTotal">0.00</span>
       </div>
-      <button id="checkoutBtn" class="btn btn-primary" style="width: 100%;">
-        📱 Finalizar por WhatsApp
+      <button id="checkoutBtn" class="btn btn-primary cart-checkout">
+        Enviar pedido por WhatsApp
       </button>
-      <button id="closeModal" class="btn btn-secondary" style="width: 100%; margin-top: 1rem;">
-        Seguir Comprando
+      <button id="closeModal" class="btn btn-secondary cart-close">
+        Seguir comprando
       </button>
     </div>
   </div>

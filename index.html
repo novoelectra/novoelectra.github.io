@@ -3,183 +3,174 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Novoelectra - Instalaciones eléctricas y automatización. Energía solar, mantenimiento y soporte técnico profesional.">
-    <meta name="author" content="Novoelectra - novoelectraautoma@gmail.com">
-    <title>Novoelectra | Tu Energía en Manos Expertas</title>
-    <link rel="icon" type="image/png" href="assets/logo-ne-amarillo.png">
-    <link rel="stylesheet" href="styles.css">
+    <meta name="description" content="Novoelectra: sistemas fotovoltaicos, instalaciones eléctricas y automatización. Cálculo exacto, montaje normalizado y mantenimiento.">
+    <meta name="author" content="Novoelectra">
+    <meta name="theme-color" content="#0E1B24">
+    <title>Novoelectra | Energía solar e instalaciones eléctricas</title>
+    <link rel="icon" type="image/svg+xml" href="assets/marca/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/marca/favicon-32.png">
+    <link rel="apple-touch-icon" href="assets/marca/apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <!-- Navegación -->
     <nav class="navbar">
-        <div class="container">
-            <div class="nav-brand">
-                <img src="assets/logo-ne-blanco.png" alt="Novoelectra" class="nav-logo">
-                <span>NOVOELECTRA</span>
-            </div>
+        <div class="container nav-inner">
+            <a href="#inicio" class="nav-brand" aria-label="Novoelectra, ir al inicio">
+                <img src="assets/marca/logo-solar.svg" alt="Novoelectra" class="nav-logo">
+            </a>
             <ul class="nav-menu">
-                <li><a href="#inicio">Inicio</a></li>
                 <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#trabajos">Trabajos</a></li>
                 <li><a href="#nosotros">Nosotros</a></li>
                 <li><a href="#proyectos">Proyectos</a></li>
                 <li><a href="#contacto">Contacto</a></li>
-                <li><a href="tienda/index.html" class="nav-tienda">🛒 Tienda</a></li>
+                <li><a href="tienda/index.html">Tienda</a></li>
+                <li class="nav-cta-item"><a href="https://wa.me/5355976632?text=Hola%20Novoelectra%2C%20quiero%20solicitar%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener" class="btn btn-primary btn-sm">Cotizar</a></li>
             </ul>
-            <div class="hamburger">
+            <button class="hamburger" aria-label="Abrir menú">
                 <span></span>
                 <span></span>
                 <span></span>
-            </div>
+            </button>
         </div>
     </nav>
 
-    <!-- Hero Section -->
+    <!-- Hero -->
     <section id="inicio" class="hero">
-        <div class="hero-bg"></div>
-        <div class="container">
+        <div class="hero-photo" aria-hidden="true"></div>
+        <div class="container hero-grid">
             <div class="hero-content">
-                <div class="hero-logo">
-                    <!-- ✅ ID CORRECTO PARA ACCESO ADMIN -->
-                    <img src="assets/logo-ne-completo.png" alt="Novoelectra Logo" id="adminAccessLogo" style="cursor: pointer;">
-                </div>
-                <h1 class="hero-title">
-                    Con Novoelectra,<br>
-                    <span class="highlight">tu energía está en manos expertas</span>
-                </h1>
+                <p class="eyebrow">Sistemas fotovoltaicos · Instalaciones eléctricas · Automatización</p>
+                <h1 class="hero-title">Energía calculada.<br><span class="accent">Instalación exacta.</span></h1>
                 <p class="hero-subtitle">
-                    Especialistas en instalaciones eléctricas y sistemas de automatización 
-                    adaptados a cada necesidad.
+                    Dimensionamos cada sistema según tu consumo real, lo montamos con protecciones
+                    normalizadas y te entregamos los datos de lo que instalamos.
                 </p>
                 <div class="hero-cta">
                     <a href="https://wa.me/5355976632?text=Hola%20Novoelectra%2C%20quiero%20solicitar%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener" class="btn btn-primary">Solicitar Cotización</a>
-                    <a href="#servicios" class="btn btn-primary">Ver Servicios</a>
-                    <a href="tienda/index.html" class="btn btn-primary">
-                        🛒 Ir a la Tienda
-                    </a>
+                    <a href="#trabajos" class="btn btn-ghost">Ver trabajos realizados</a>
                 </div>
             </div>
+            <div class="hero-mark">
+                <!-- Mantener pulsado 3 s abre el acceso de administración -->
+                <img src="assets/marca/isotipo-solar.svg" alt="Isotipo de Novoelectra" id="adminAccessLogo" draggable="false">
+            </div>
         </div>
-        <div class="hero-pattern"></div>
+        <div class="container">
+            <dl class="hero-specs">
+                <div><dt>Hasta 10 kW</dt><dd>Inversores híbridos instalados</dd></div>
+                <div><dt>15 kWh</dt><dd>Bancos de baterías de litio LFP</dd></div>
+                <div><dt>Por string</dt><dd>Fusible y descargador en cada entrada DC</dd></div>
+                <div><dt>En paralelo</dt><dd>Sistemas de varios inversores</dd></div>
+            </dl>
+        </div>
     </section>
 
     <!-- Servicios -->
     <section id="servicios" class="services">
         <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Nuestros Servicios</h2>
-                <p class="section-subtitle">Soluciones modernas y eficientes para hogares, negocios e industrias</p>
-            </div>
+            <header class="section-header">
+                <p class="section-index">01 · Servicios</p>
+                <h2 class="section-title">Qué hacemos</h2>
+                <p class="section-subtitle">Cuatro líneas de trabajo para hogares, negocios e industrias. Cada una empieza por medir y calcular.</p>
+            </header>
             <div class="services-grid">
-                <div class="service-card">
-                    <div class="service-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
-                        </svg>
+                <article class="service-card">
+                    <div class="service-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 17h18L18 7H6L3 17z"/><path d="M9.5 7 8 17M14.5 7 16 17M4.5 12h15"/><path d="M12 17v4M8 21h8"/></svg>
                     </div>
-                    <h3>Instalaciones Eléctricas Completas</h3>
-                    <p>Instalaciones residenciales, comerciales e industriales con los más altos estándares de seguridad y calidad.</p>
+                    <h3>Sistemas fotovoltaicos</h3>
+                    <p>Paneles, inversor híbrido y baterías dimensionados según tu consumo y la autonomía que necesitas.</p>
                     <ul class="service-features">
-                        <li>✓ Cableado estructurado</li>
-                        <li>✓ Tableros eléctricos</li>
-                        <li>✓ Iluminación LED</li>
+                        <li>Cálculo de potencia y autonomía</li>
+                        <li>Inversores híbridos y baterías de litio</li>
+                        <li>Estructura sobre azotea o techo metálico</li>
                     </ul>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
-                            <line x1="8" y1="21" x2="16" y2="21"/>
-                            <line x1="12" y1="17" x2="12" y2="21"/>
-                        </svg>
+                </article>
+                <article class="service-card">
+                    <div class="service-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
                     </div>
-                    <h3>Automatización Inteligente</h3>
-                    <p>Domótica y control automatizado para optimizar el consumo energético y mejorar tu calidad de vida.</p>
+                    <h3>Instalaciones eléctricas</h3>
+                    <p>Instalaciones residenciales, comerciales e industriales con tableros y protecciones según norma.</p>
                     <ul class="service-features">
-                        <li>✓ Casas inteligentes</li>
-                        <li>✓ Control remoto</li>
-                        <li>✓ Sensores y actuadores</li>
+                        <li>Cableado y canalización</li>
+                        <li>Tableros y protecciones</li>
+                        <li>Iluminación LED</li>
                     </ul>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <circle cx="12" cy="12" r="5"/>
-                            <line x1="12" y1="1" x2="12" y2="3"/>
-                            <line x1="12" y1="21" x2="12" y2="23"/>
-                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-                            <line x1="1" y1="12" x2="3" y2="12"/>
-                            <line x1="21" y1="12" x2="23" y2="12"/>
-                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-                        </svg>
+                </article>
+                <article class="service-card">
+                    <div class="service-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/><path d="M8 10h2l1.5-3 2 6 1.5-3h1"/></svg>
                     </div>
-                    <h3>Integración de Energía Solar</h3>
-                    <p>Sistemas fotovoltaicos completos para reducir costos y contribuir al medio ambiente.</p>
+                    <h3>Automatización</h3>
+                    <p>Control de iluminación, climatización y cargas para consumir solo lo necesario.</p>
                     <ul class="service-features">
-                        <li>✓ Paneles solares</li>
-                        <li>✓ Inversores y baterías</li>
-                        <li>✓ Instalación certificada</li>
+                        <li>Domótica residencial</li>
+                        <li>Control remoto desde el móvil</li>
+                        <li>Sensores y actuadores</li>
                     </ul>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
-                        </svg>
+                </article>
+                <article class="service-card">
+                    <div class="service-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
                     </div>
-                    <h3>Mantenimiento y Soporte</h3>
-                    <p>Servicio técnico especializado y mantenimiento preventivo/correctivo para tus instalaciones.</p>
+                    <h3>Mantenimiento</h3>
+                    <p>Revisión preventiva y reparación de instalaciones eléctricas y sistemas solares.</p>
                     <ul class="service-features">
-                        <li>✓ Mantenimiento preventivo</li>
-                        <li>✓ Reparaciones urgentes</li>
-                        <li>✓ Soporte 24/7</li>
+                        <li>Revisión de conexiones y protecciones</li>
+                        <li>Diagnóstico de inversores y baterías</li>
+                        <li>Soporte 24/7</li>
                     </ul>
-                </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería de trabajos reales -->
+    <section class="works" id="trabajos">
+        <div class="container">
+            <header class="section-header on-dark">
+                <p class="section-index">02 · Trabajos reales</p>
+                <h2 class="section-title">Instalaciones hechas por Novoelectra</h2>
+                <p class="section-subtitle">Paneles, inversores, baterías y protecciones montados por nuestro equipo. Toca una foto para verla en grande.</p>
+            </header>
+
+            <div class="works-filters" role="tablist" aria-label="Filtrar trabajos">
+                <button class="works-filter active" data-filter="todos" role="tab" aria-selected="true">Todos <span class="works-count"></span></button>
+                <button class="works-filter" data-filter="paneles" role="tab" aria-selected="false">Paneles solares</button>
+                <button class="works-filter" data-filter="equipos" role="tab" aria-selected="false">Inversores y baterías</button>
+                <button class="works-filter" data-filter="montaje" role="tab" aria-selected="false">Montaje y protecciones</button>
             </div>
 
-            <!-- Galería de trabajos reales -->
-            <div class="works" id="trabajos">
-                <div class="works-header">
-                    <span class="works-badge">📸 Trabajos reales</span>
-                    <h3 class="works-title">Así trabajamos: <span class="highlight">instalaciones hechas por Novoelectra</span></h3>
-                    <p class="works-subtitle">Paneles, inversores, baterías y protecciones montados por nuestro equipo en hogares y empresas. Toca cualquier foto para verla en grande.</p>
-                </div>
+            <div class="works-grid">
+                <figure class="work big" data-cat="paneles"><img src="assets/trabajos/trabajo-06-mini.jpg" data-full="assets/trabajos/trabajo-06.jpg" alt="Gran campo de paneles solares en azotea" width="640" height="481" loading="lazy"><figcaption>Gran campo de paneles en azotea</figcaption></figure>
+                <figure class="work tall" data-cat="equipos"><img src="assets/trabajos/trabajo-14-mini.jpg" data-full="assets/trabajos/trabajo-14.jpg" alt="Inversor SAKO de 10 kW con batería de litio de 15 kWh" width="287" height="640" loading="lazy"><figcaption>Inversor 10 kW + batería de litio 15 kWh</figcaption></figure>
+                <figure class="work" data-cat="paneles"><img src="assets/trabajos/trabajo-02-mini.jpg" data-full="assets/trabajos/trabajo-02.jpg" alt="Estructura elevada de paneles solares sobre azotea" width="640" height="480" loading="lazy"><figcaption>Estructura elevada sobre azotea</figcaption></figure>
+                <figure class="work" data-cat="montaje"><img src="assets/trabajos/trabajo-10-mini.jpg" data-full="assets/trabajos/trabajo-10.jpg" alt="Cajas de protección DC con fusibles y descargadores" width="640" height="480" loading="lazy"><figcaption>Protecciones DC: fusibles y descargadores</figcaption></figure>
+                <figure class="work big" data-cat="equipos"><img src="assets/trabajos/trabajo-07-mini.jpg" data-full="assets/trabajos/trabajo-07.jpg" alt="Dos inversores SAKO instalados en paralelo con sus protecciones" width="640" height="615" loading="lazy"><figcaption>Dos inversores en paralelo con sus protecciones</figcaption></figure>
+                <figure class="work tall" data-cat="equipos"><img src="assets/trabajos/trabajo-03-mini.jpg" data-full="assets/trabajos/trabajo-03.jpg" alt="Inversor Felicity Solar con batería de litio" width="480" height="640" loading="lazy"><figcaption>Inversor híbrido Felicity Solar con batería</figcaption></figure>
+                <figure class="work" data-cat="paneles"><img src="assets/trabajos/trabajo-17-mini.jpg" data-full="assets/trabajos/trabajo-17.jpg" alt="Sistema solar en vivienda rodeada de árboles" width="640" height="480" loading="lazy"><figcaption>Sistema solar en vivienda</figcaption></figure>
+                <figure class="work" data-cat="paneles"><img src="assets/trabajos/trabajo-18-mini.jpg" data-full="assets/trabajos/trabajo-18.jpg" alt="Paneles solares instalados en una empresa" width="640" height="480" loading="lazy"><figcaption>Instalación para empresa</figcaption></figure>
+                <figure class="work tall" data-cat="montaje"><img src="assets/trabajos/trabajo-05-mini.jpg" data-full="assets/trabajos/trabajo-05.jpg" alt="Conexionado interno de un inversor SAKO" width="480" height="640" loading="lazy"><figcaption>Conexionado limpio y ordenado</figcaption></figure>
+                <figure class="work" data-cat="paneles"><img src="assets/trabajos/trabajo-12-mini.jpg" data-full="assets/trabajos/trabajo-12.jpg" alt="Paneles solares inclinados sobre azotea" width="640" height="480" loading="lazy"><figcaption>Paneles con inclinación calculada</figcaption></figure>
+                <figure class="work" data-cat="paneles"><img src="assets/trabajos/trabajo-13-mini.jpg" data-full="assets/trabajos/trabajo-13.jpg" alt="Doble fila de paneles solares en azotea" width="640" height="481" loading="lazy"><figcaption>Doble fila de paneles</figcaption></figure>
+                <figure class="work tall" data-cat="equipos"><img src="assets/trabajos/trabajo-11-mini.jpg" data-full="assets/trabajos/trabajo-11.jpg" alt="Inversor SAKO con cajas de protección por string" width="480" height="640" loading="lazy"><figcaption>Inversor con protección por string</figcaption></figure>
+                <figure class="work" data-cat="montaje"><img src="assets/trabajos/trabajo-16-mini.jpg" data-full="assets/trabajos/trabajo-16.jpg" alt="Montaje de estructura para paneles en techo metálico" width="640" height="480" loading="lazy"><figcaption>Montaje de estructura en techo metálico</figcaption></figure>
+                <figure class="work" data-cat="paneles"><img src="assets/trabajos/trabajo-15-mini.jpg" data-full="assets/trabajos/trabajo-15.jpg" alt="Instalación de paneles terminada al atardecer" width="640" height="480" loading="lazy"><figcaption>Instalación terminada al atardecer</figcaption></figure>
+                <figure class="work tall" data-cat="equipos"><img src="assets/trabajos/trabajo-09-mini.jpg" data-full="assets/trabajos/trabajo-09.jpg" alt="Sistema con dos inversores SAKO" width="480" height="640" loading="lazy"><figcaption>Sistema doble de inversores</figcaption></figure>
+                <figure class="work tall" data-cat="montaje"><img src="assets/trabajos/trabajo-01-mini.jpg" data-full="assets/trabajos/trabajo-01.jpg" alt="Montaje de conector MC4 en cable solar" width="480" height="640" loading="lazy"><figcaption>Conectores MC4 bien crimpados</figcaption></figure>
+                <figure class="work tall" data-cat="equipos"><img src="assets/trabajos/trabajo-04-mini.jpg" data-full="assets/trabajos/trabajo-04.jpg" alt="Inversor y batería Felicity Solar" width="480" height="640" loading="lazy"><figcaption>Inversor y batería Felicity Solar</figcaption></figure>
+                <figure class="work tall" data-cat="equipos"><img src="assets/trabajos/trabajo-08-mini.jpg" data-full="assets/trabajos/trabajo-08.jpg" alt="Inversor SAKO con cuadro de protecciones" width="384" height="640" loading="lazy"><figcaption>Inversor con cuadro de protecciones</figcaption></figure>
+            </div>
 
-                <div class="works-filters" role="tablist" aria-label="Filtrar trabajos">
-                    <button class="works-filter active" data-filter="todos" role="tab" aria-selected="true">Todos <span class="works-count"></span></button>
-                    <button class="works-filter" data-filter="paneles" role="tab" aria-selected="false">☀️ Paneles solares</button>
-                    <button class="works-filter" data-filter="equipos" role="tab" aria-selected="false">🔋 Inversores y baterías</button>
-                    <button class="works-filter" data-filter="montaje" role="tab" aria-selected="false">🔧 Montaje y protecciones</button>
-                </div>
-
-                <div class="works-grid">
-                    <figure class="work big" data-cat="paneles"><img src="assets/trabajos/trabajo-06-mini.jpg" data-full="assets/trabajos/trabajo-06.jpg" alt="Gran campo de paneles solares en azotea" width="640" height="481" loading="lazy"><figcaption>Gran campo de paneles en azotea</figcaption></figure>
-                    <figure class="work tall" data-cat="equipos"><img src="assets/trabajos/trabajo-14-mini.jpg" data-full="assets/trabajos/trabajo-14.jpg" alt="Inversor SAKO de 10 kW con batería de litio de 15 kWh" width="287" height="640" loading="lazy"><figcaption>Inversor 10 kW + batería de litio 15 kWh</figcaption></figure>
-                    <figure class="work" data-cat="paneles"><img src="assets/trabajos/trabajo-02-mini.jpg" data-full="assets/trabajos/trabajo-02.jpg" alt="Estructura elevada de paneles solares sobre azotea" width="640" height="480" loading="lazy"><figcaption>Estructura elevada sobre azotea</figcaption></figure>
-                    <figure class="work" data-cat="montaje"><img src="assets/trabajos/trabajo-10-mini.jpg" data-full="assets/trabajos/trabajo-10.jpg" alt="Cajas de protección DC con fusibles y descargadores" width="640" height="480" loading="lazy"><figcaption>Protecciones DC: fusibles y descargadores</figcaption></figure>
-                    <figure class="work big" data-cat="equipos"><img src="assets/trabajos/trabajo-07-mini.jpg" data-full="assets/trabajos/trabajo-07.jpg" alt="Dos inversores SAKO instalados en paralelo con sus protecciones" width="640" height="615" loading="lazy"><figcaption>Dos inversores en paralelo con sus protecciones</figcaption></figure>
-                    <figure class="work tall" data-cat="equipos"><img src="assets/trabajos/trabajo-03-mini.jpg" data-full="assets/trabajos/trabajo-03.jpg" alt="Inversor Felicity Solar con batería de litio" width="480" height="640" loading="lazy"><figcaption>Inversor híbrido Felicity Solar con batería</figcaption></figure>
-                    <figure class="work" data-cat="paneles"><img src="assets/trabajos/trabajo-17-mini.jpg" data-full="assets/trabajos/trabajo-17.jpg" alt="Sistema solar en vivienda rodeada de árboles" width="640" height="480" loading="lazy"><figcaption>Sistema solar en vivienda</figcaption></figure>
-                    <figure class="work" data-cat="paneles"><img src="assets/trabajos/trabajo-18-mini.jpg" data-full="assets/trabajos/trabajo-18.jpg" alt="Paneles solares instalados en una empresa" width="640" height="480" loading="lazy"><figcaption>Instalación para empresa</figcaption></figure>
-                    <figure class="work tall" data-cat="montaje"><img src="assets/trabajos/trabajo-05-mini.jpg" data-full="assets/trabajos/trabajo-05.jpg" alt="Conexionado interno de un inversor SAKO" width="480" height="640" loading="lazy"><figcaption>Conexionado limpio y ordenado</figcaption></figure>
-                    <figure class="work" data-cat="paneles"><img src="assets/trabajos/trabajo-12-mini.jpg" data-full="assets/trabajos/trabajo-12.jpg" alt="Paneles solares inclinados sobre azotea" width="640" height="480" loading="lazy"><figcaption>Paneles con inclinación óptima</figcaption></figure>
-                    <figure class="work" data-cat="paneles"><img src="assets/trabajos/trabajo-13-mini.jpg" data-full="assets/trabajos/trabajo-13.jpg" alt="Doble fila de paneles solares en azotea" width="640" height="481" loading="lazy"><figcaption>Doble fila de paneles</figcaption></figure>
-                    <figure class="work tall" data-cat="equipos"><img src="assets/trabajos/trabajo-11-mini.jpg" data-full="assets/trabajos/trabajo-11.jpg" alt="Inversor SAKO con cajas de protección por string" width="480" height="640" loading="lazy"><figcaption>Inversor con protección por string</figcaption></figure>
-                    <figure class="work" data-cat="montaje"><img src="assets/trabajos/trabajo-16-mini.jpg" data-full="assets/trabajos/trabajo-16.jpg" alt="Montaje de estructura para paneles en techo metálico" width="640" height="480" loading="lazy"><figcaption>Montaje de estructura en techo metálico</figcaption></figure>
-                    <figure class="work" data-cat="paneles"><img src="assets/trabajos/trabajo-15-mini.jpg" data-full="assets/trabajos/trabajo-15.jpg" alt="Instalación de paneles terminada al atardecer" width="640" height="480" loading="lazy"><figcaption>Instalación terminada al atardecer</figcaption></figure>
-                    <figure class="work tall" data-cat="equipos"><img src="assets/trabajos/trabajo-09-mini.jpg" data-full="assets/trabajos/trabajo-09.jpg" alt="Sistema con dos inversores SAKO" width="480" height="640" loading="lazy"><figcaption>Sistema doble de inversores</figcaption></figure>
-                    <figure class="work tall" data-cat="montaje"><img src="assets/trabajos/trabajo-01-mini.jpg" data-full="assets/trabajos/trabajo-01.jpg" alt="Montaje de conector MC4 en cable solar" width="480" height="640" loading="lazy"><figcaption>Conectores MC4 bien crimpados</figcaption></figure>
-                    <figure class="work tall" data-cat="equipos"><img src="assets/trabajos/trabajo-04-mini.jpg" data-full="assets/trabajos/trabajo-04.jpg" alt="Inversor y batería Felicity Solar" width="480" height="640" loading="lazy"><figcaption>Inversor y batería Felicity Solar</figcaption></figure>
-                    <figure class="work tall" data-cat="equipos"><img src="assets/trabajos/trabajo-08-mini.jpg" data-full="assets/trabajos/trabajo-08.jpg" alt="Inversor SAKO con cuadro de protecciones" width="384" height="640" loading="lazy"><figcaption>Inversor con cuadro de protecciones</figcaption></figure>
-                </div>
-
-                <div class="works-cta">
-                    <p>¿Quieres un sistema así en tu casa o negocio?</p>
-                    <a href="https://wa.me/5355976632?text=Hola%20Novoelectra%2C%20quiero%20solicitar%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener" class="btn btn-primary">Solicitar Cotización</a>
-                </div>
+            <div class="works-cta">
+                <p>¿Quieres un sistema así en tu casa o negocio?</p>
+                <a href="https://wa.me/5355976632?text=Hola%20Novoelectra%2C%20quiero%20solicitar%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener" class="btn btn-primary">Solicitar Cotización</a>
             </div>
         </div>
     </section>
@@ -189,44 +180,48 @@
         <button class="lightbox-close" aria-label="Cerrar">✕</button>
         <button class="lightbox-nav prev" aria-label="Foto anterior">‹</button>
         <figure class="lightbox-figure">
-            <img class="lightbox-img" src="" alt="">
+            <img class="lightbox-img" alt="">
             <figcaption class="lightbox-caption"></figcaption>
         </figure>
         <button class="lightbox-nav next" aria-label="Foto siguiente">›</button>
     </div>
 
-    <!-- Nosotros/Stats -->
+    <!-- Nosotros -->
     <section id="nosotros" class="about">
-        <div class="container">
-            <div class="about-content">
-                <div class="about-text">
-                    <h2 class="section-title">Más que electricidad,<br>soluciones inteligentes</h2>
-                    <p>
-                        En Novoelectra combinamos experiencia técnica con innovación tecnológica 
-                        para ofrecer soluciones energéticas que se adaptan a tus necesidades reales.
-                    </p>
-                    <div class="stats-grid">
-                        <div class="stat-item">
-                            <div class="stat-number">100+</div>
-                            <div class="stat-label">Proyectos Completados</div>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-number">50+</div>
-                            <div class="stat-label">Clientes Satisfechos</div>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-number">24/7</div>
-                            <div class="stat-label">Soporte Técnico</div>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-number">100%</div>
-                            <div class="stat-label">Garantía de Calidad</div>
-                        </div>
+        <div class="container about-content">
+            <div class="about-text">
+                <p class="section-index">03 · Nosotros</p>
+                <h2 class="section-title">La elocuencia de la precisión</h2>
+                <p>
+                    Trabajamos con la misma exactitud con la que se diseña un cuadro de protecciones
+                    o se calcula el ángulo de un panel. Antes de proponer un equipo medimos el consumo;
+                    antes de prometer un ahorro, lo calculamos.
+                </p>
+                <p>
+                    Por eso cada propuesta de Novoelectra incluye la potencia, la autonomía y las protecciones
+                    del sistema, explicadas sin tecnicismos vacíos.
+                </p>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">100+</div>
+                        <div class="stat-label">Proyectos completados</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Clientes</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Soporte técnico</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">1 año</div>
+                        <div class="stat-label">Garantía de mano de obra</div>
                     </div>
                 </div>
-                <div class="about-image">
-                    <img src="assets/wallpaper.png" alt="Novoelectra Instalaciones">
-                </div>
+            </div>
+            <div class="about-image">
+                <img src="assets/trabajos/trabajo-07.jpg" alt="Dos inversores instalados por Novoelectra con sus cajas de protección" loading="lazy">
             </div>
         </div>
     </section>
@@ -234,38 +229,39 @@
     <!-- Proyectos -->
     <section id="proyectos" class="projects">
         <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Proyectos Realizados</h2>
-                <p class="section-subtitle">Conoce algunos de nuestros trabajos más recientes</p>
-            </div>
+            <header class="section-header">
+                <p class="section-index">04 · Proyectos</p>
+                <h2 class="section-title">Proyectos realizados</h2>
+                <p class="section-subtitle">Tres instalaciones recientes y lo que lleva cada una.</p>
+            </header>
             <div class="projects-grid">
-                <div class="project-card">
+                <article class="project-card">
                     <div class="project-image">
                         <img src="assets/trabajos/trabajo-14-mini.jpg" alt="Inversor SAKO de 10 kW con batería de litio de 15 kWh" loading="lazy" style="object-position: center 72%;">
                     </div>
                     <div class="project-info">
-                        <h4>Sistema Residencial con Respaldo</h4>
+                        <h3>Sistema residencial con respaldo</h3>
                         <p>Inversor de 10 kW y batería de litio de 15 kWh</p>
                     </div>
-                </div>
-                <div class="project-card">
+                </article>
+                <article class="project-card">
                     <div class="project-image">
                         <img src="assets/trabajos/trabajo-06-mini.jpg" alt="Gran campo de paneles solares en azotea" loading="lazy">
                     </div>
                     <div class="project-info">
-                        <h4>Sistema Solar Fotovoltaico</h4>
+                        <h3>Sistema solar fotovoltaico</h3>
                         <p>Campo de paneles solares sobre azotea</p>
                     </div>
-                </div>
-                <div class="project-card">
+                </article>
+                <article class="project-card">
                     <div class="project-image">
                         <img src="assets/trabajos/trabajo-18-mini.jpg" alt="Paneles solares instalados en una empresa" loading="lazy">
                     </div>
                     <div class="project-info">
-                        <h4>Instalación para Empresa</h4>
+                        <h3>Instalación para empresa</h3>
                         <p>Energía solar para negocio</p>
                     </div>
-                </div>
+                </article>
             </div>
         </div>
     </section>
@@ -273,46 +269,23 @@
     <!-- Testimonios -->
     <section class="testimonials">
         <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Lo que dicen nuestros clientes</h2>
-                <p class="section-subtitle">Historias de éxito y satisfacción</p>
-            </div>
-            <div class="testimonials-grid">
-                <div class="testimonial-card">
-                    <div class="testimonial-content">
-                        <p>"Excelente servicio, muy profesionales. La instalación eléctrica de mi casa quedó perfecta y el precio muy justo. Totalmente recomendados."</p>
-                    </div>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">MR</div>
-                        <div class="author-info">
-                            <strong>María Rodríguez</strong>
-                            <span>Cliente Residencial</span>
-                        </div>
-                    </div>
+            <header class="section-header">
+                <p class="section-index">05 · Clientes</p>
+                <h2 class="section-title">Opiniones de clientes</h2>
+                <p class="section-subtitle">Solo publicamos opiniones reales, con permiso de quien las escribe.</p>
+            </header>
+
+            <!-- Las opiniones se cargan desde testimonios.json -->
+            <div class="testimonials-grid" id="testimonialsGrid" hidden></div>
+
+            <div class="feedback-box">
+                <div class="feedback-text">
+                    <h3 id="feedbackTitle">¿Ya instalaste con Novoelectra?</h3>
+                    <p>Cuéntanos cómo te fue en un mensaje de WhatsApp. Te enviamos una plantilla con tres datos: tu nombre, qué te instalamos y tu opinión. Solo la publicamos si nos das permiso.</p>
                 </div>
-                <div class="testimonial-card">
-                    <div class="testimonial-content">
-                        <p>"Instalaron el sistema de automatización en mi negocio y ha sido una maravilla. Control total desde el celular y ahorro energético real."</p>
-                    </div>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">CG</div>
-                        <div class="author-info">
-                            <strong>Carlos Gómez</strong>
-                            <span>Dueño de Negocio</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="testimonial-card">
-                    <div class="testimonial-content">
-                        <p>"Los paneles solares que instalaron superaron mis expectativas. Mi factura de luz bajó un 80%. Gran inversión con Novoelectra."</p>
-                    </div>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">AP</div>
-                        <div class="author-info">
-                            <strong>Ana Pérez</strong>
-                            <span>Cliente Solar</span>
-                        </div>
-                    </div>
+                <div class="feedback-actions">
+                    <a href="https://wa.me/5353834215?text=Hola%20Novoelectra%2C%20quiero%20dejar%20mi%20opini%C3%B3n%3A%0A%0ANombre%3A%20%0AQu%C3%A9%20me%20instalaron%3A%20%0AMi%20opini%C3%B3n%3A%20%0A%0A%C2%BFAutorizo%20publicarla%20en%20la%20web%3F%20S%C3%AD%20%2F%20No" target="_blank" rel="noopener" class="btn btn-primary">Dejar mi opinión</a>
+                    <a href="https://www.instagram.com/stories/highlights/18105374324227107/" target="_blank" rel="noopener" class="btn btn-secondary">Ver "Clientes felices" en Instagram</a>
                 </div>
             </div>
         </div>
@@ -320,78 +293,72 @@
 
     <!-- FAQ -->
     <section class="faq">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Preguntas Frecuentes</h2>
-                <p class="section-subtitle">Resolvemos tus dudas</p>
-            </div>
+        <div class="container faq-layout">
+            <header class="section-header align-left">
+                <p class="section-index">06 · Preguntas</p>
+                <h2 class="section-title">Preguntas frecuentes</h2>
+                <p class="section-subtitle">Respuestas directas a lo que más nos preguntan.</p>
+            </header>
             <div class="faq-list">
                 <div class="faq-item">
                     <button class="faq-question">
                         ¿Ofrecen garantía en sus instalaciones?
-                        <span class="faq-icon">+</span>
+                        <span class="faq-icon" aria-hidden="true">+</span>
                     </button>
                     <div class="faq-answer">
-                        <p>Sí, todas nuestras instalaciones cuentan con garantía de 1 año en mano de obra y los materiales tienen garantía del fabricante. Tu tranquilidad es nuestra prioridad.</p>
+                        <p>Sí. La mano de obra tiene 1 año de garantía y los equipos y materiales, la garantía de su fabricante.</p>
                     </div>
                 </div>
                 <div class="faq-item">
                     <button class="faq-question">
                         ¿Cuánto tiempo toma una instalación eléctrica completa?
-                        <span class="faq-icon">+</span>
+                        <span class="faq-icon" aria-hidden="true">+</span>
                     </button>
                     <div class="faq-answer">
-                        <p>Depende del tamaño del proyecto. Una instalación residencial promedio toma entre 3-5 días. Proyectos comerciales o industriales pueden tomar más tiempo. Siempre te daremos un cronograma detallado.</p>
+                        <p>Depende del tamaño del proyecto. Una instalación residencial promedio toma entre 3 y 5 días; los proyectos comerciales o industriales, más. Antes de empezar te entregamos un cronograma detallado.</p>
                     </div>
                 </div>
                 <div class="faq-item">
                     <button class="faq-question">
                         ¿Los sistemas solares funcionan durante apagones?
-                        <span class="faq-icon">+</span>
+                        <span class="faq-icon" aria-hidden="true">+</span>
                     </button>
                     <div class="faq-answer">
-                        <p>Sí, si incluyen baterías de respaldo. Durante el día los paneles generan energía y cargan las baterías, y durante la noche o apagones usas la energía almacenada.</p>
+                        <p>Sí, si incluyen baterías. De día los paneles alimentan la casa y cargan las baterías; de noche o durante un apagón se usa la energía almacenada. La autonomía depende de la capacidad del banco de baterías y de tu consumo, y la calculamos antes de instalar.</p>
                     </div>
                 </div>
                 <div class="faq-item">
                     <button class="faq-question">
                         ¿Realizan presupuestos sin compromiso?
-                        <span class="faq-icon">+</span>
+                        <span class="faq-icon" aria-hidden="true">+</span>
                     </button>
                     <div class="faq-answer">
-                        <p>Absolutamente. Visitamos tu propiedad, evaluamos tus necesidades y te entregamos un presupuesto detallado sin ningún compromiso.</p>
+                        <p>Sí. Visitamos tu propiedad, medimos tus necesidades y te entregamos un presupuesto detallado sin compromiso.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- CTA Final -->
+    <!-- Contacto -->
     <section id="contacto" class="cta-section">
-        <div class="container">
-            <div class="cta-content">
-                <h2>¿Listo para mejorar tu sistema eléctrico?</h2>
-                <p>Contáctanos hoy mismo y obtén un presupuesto gratuito</p>
-                <div class="cta-buttons">
-                    <a href="https://wa.me/5353834215" target="_blank" class="btn btn-whatsapp">
-                        <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
-                        </svg>
-                        WhatsApp
-                    </a>
-                    <a href="https://instagram.com/novo.electra" target="_blank" class="btn btn-instagram">
-                        <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                        </svg>
-                        Instagram
-                    </a>
-                    <a href="mailto:novoelectraautoma@gmail.com" class="btn btn-email">
-                        <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73l-6.545 4.909-6.545-4.909v9.272H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/>
-                        </svg>
-                        Email
-                    </a>
-                </div>
+        <div class="container cta-content">
+            <p class="section-index">07 · Contacto</p>
+            <h2>Cuéntanos tu consumo y te proponemos un sistema.</h2>
+            <p>Presupuesto sin compromiso. Respondemos por WhatsApp, Instagram o correo.</p>
+            <div class="cta-buttons">
+                <a href="https://wa.me/5353834215" target="_blank" rel="noopener" class="btn btn-primary btn-social">
+                    <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                    WhatsApp
+                </a>
+                <a href="https://instagram.com/novo.electra" target="_blank" rel="noopener" class="btn btn-ghost btn-social">
+                    <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    Instagram
+                </a>
+                <a href="mailto:novoelectraautoma@gmail.com" class="btn btn-ghost btn-social">
+                    <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73l-6.545 4.909-6.545-4.909v9.272H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>
+                    Email
+                </a>
             </div>
         </div>
     </section>
@@ -401,34 +368,35 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-brand">
-                    <img src="assets/logo-ne-blanco.png" alt="Novoelectra" class="footer-logo">
-                    <p>Tu energía en manos expertas</p>
+                    <img src="assets/marca/logo-solar.svg" alt="Novoelectra" class="footer-logo">
+                    <p>La elocuencia de la precisión.</p>
                 </div>
                 <div class="footer-links">
                     <div class="footer-column">
                         <h4>Servicios</h4>
                         <ul>
-                            <li><a href="#servicios">Instalaciones Eléctricas</a></li>
+                            <li><a href="#servicios">Sistemas fotovoltaicos</a></li>
+                            <li><a href="#servicios">Instalaciones eléctricas</a></li>
                             <li><a href="#servicios">Automatización</a></li>
-                            <li><a href="#servicios">Energía Solar</a></li>
                             <li><a href="#servicios">Mantenimiento</a></li>
                         </ul>
                     </div>
                     <div class="footer-column">
                         <h4>Empresa</h4>
                         <ul>
+                            <li><a href="#trabajos">Trabajos</a></li>
                             <li><a href="#nosotros">Nosotros</a></li>
                             <li><a href="#proyectos">Proyectos</a></li>
-                            <li><a href="#contacto">Contacto</a></li>
+                            <li><a href="tienda/index.html">Tienda</a></li>
                         </ul>
                     </div>
                     <div class="footer-column">
                         <h4>Contacto</h4>
                         <ul>
-                            <li>Instagram: @novo.electra</li>
-                            <li>Email: novoelectraautoma@gmail.com</li>
-                            <li>WhatsApp: +53 53834215</li>
-                            <li>Servicio 24/7</li>
+                            <li>Comercial: <a href="https://wa.me/5355976632" target="_blank" rel="noopener">+53 5597 6632</a></li>
+                            <li>WhatsApp: <a href="https://wa.me/5353834215" target="_blank" rel="noopener">+53 5383 4215</a></li>
+                            <li>Instagram: <a href="https://instagram.com/novo.electra" target="_blank" rel="noopener">@novo.electra</a></li>
+                            <li><a href="mailto:novoelectraautoma@gmail.com">novoelectraautoma@gmail.com</a></li>
                         </ul>
                     </div>
                 </div>
@@ -439,31 +407,23 @@
         </div>
     </footer>
 
-    <!-- ✅ MODAL DE ACCESO ADMIN - VERIFICADO -->
+    <!-- Acceso de administración -->
     <div id="adminLoginModal" class="modal">
         <div class="modal-content admin-login-modal">
-            <h3 style="color: #1e3a8a; margin-bottom: 1rem;">🔐 Acceso Administrativo</h3>
-            <p class="hint" style="background: #fef3c7; padding: 0.75rem; border-radius: 8px; border-left: 4px solid #FCD34D; color: #6b7280; font-size: 0.9rem;">
-                Ingresa la contraseña para acceder al panel de administración
-            </p>
-            <!-- ✅ FORMULARIO CON ID CORRECTO -->
+            <h3>Acceso administrativo</h3>
+            <p class="hint">Ingresa la contraseña para abrir el panel de administración.</p>
             <form id="adminLoginForm">
-                <!-- ✅ INPUT CON ID CORRECTO -->
                 <input type="password" id="adminPassword" placeholder="Contraseña" required>
-                <!-- ✅ BARRA DE PROGRESO CON ID CORRECTO -->
                 <div id="adminPressProgress"></div>
-                <!-- ✅ BOTONES CON IDs CORRECTOS -->
                 <div class="form-actions">
                     <button type="button" id="cancelAdminLogin" class="btn-secondary">Cancelar</button>
                     <button type="submit" class="btn-primary">Ingresar</button>
                 </div>
             </form>
-            <!-- ✅ MENSAJE DE ERROR CON ID CORRECTO -->
             <p id="adminLoginError"></p>
         </div>
     </div>
 
-    <!-- ✅ SCRIPT AL FINAL DEL BODY -->
     <script src="script.js"></script>
 </body>
 </html>

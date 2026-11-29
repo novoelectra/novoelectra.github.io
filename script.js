@@ -87,7 +87,7 @@ if (logo) {
       
       if (progressBar) {
         progressBar.style.width = '100%';
-        progressBar.style.background = '#059669';
+        progressBar.style.background = '#15486B';
       }
       
       if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
@@ -168,8 +168,8 @@ if (logo) {
         
         if (errorEl) {
           errorEl.textContent = '✅ Acceso correcto. Redirigiendo...';
-          errorEl.style.background = '#d1fae5';
-          errorEl.style.color = '#059669';
+          errorEl.style.background = '#F4F5F7';
+          errorEl.style.color = '#15486B';
           errorEl.style.display = 'block';
         }
         
@@ -181,8 +181,8 @@ if (logo) {
         console.log('❌ Contraseña incorrecta');
         if (errorEl) {
           errorEl.textContent = '❌ Contraseña incorrecta';
-          errorEl.style.background = '#fee2e2';
-          errorEl.style.color = '#dc2626';
+          errorEl.style.background = '#0E1B24';
+          errorEl.style.color = '#E2FF00';
           errorEl.style.display = 'block';
         }
         if (passwordField) passwordField.value = '';
@@ -365,4 +365,48 @@ console.log('✅ Script.js inicializado correctamente');
     if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
     startX = null;
   });
+})();
+
+// ============================================
+// OPINIONES DE CLIENTES (desde testimonios.json)
+// ============================================
+(function () {
+  const grid = document.getElementById('testimonialsGrid');
+  if (!grid) return;
+
+  const iniciales = nombre => nombre.trim().split(/\s+/).slice(0, 2).map(p => p[0]).join('').toUpperCase();
+
+  function tarjeta(t) {
+    const fig = document.createElement('figure');
+    fig.className = 'testimonial-card';
+    const quote = document.createElement('blockquote');
+    quote.textContent = '"' + t.texto + '"';
+    const cap = document.createElement('figcaption');
+    cap.className = 'testimonial-author';
+    const avatar = document.createElement('span');
+    avatar.className = 'author-avatar';
+    avatar.textContent = iniciales(t.nombre);
+    const info = document.createElement('span');
+    info.className = 'author-info';
+    const nombre = document.createElement('strong');
+    nombre.textContent = t.nombre;
+    const detalle = document.createElement('span');
+    detalle.textContent = [t.instalacion, t.fuente].filter(Boolean).join(' · ');
+    info.append(nombre, detalle);
+    cap.append(avatar, info);
+    fig.append(quote, cap);
+    return fig;
+  }
+
+  fetch('testimonios.json?t=' + Date.now())
+    .then(r => r.ok ? r.json() : { testimonios: [] })
+    .then(data => {
+      const lista = (data.testimonios || []).filter(t => t && t.nombre && t.texto);
+      if (!lista.length) return;
+      lista.forEach(t => grid.appendChild(tarjeta(t)));
+      grid.hidden = false;
+      const titulo = document.getElementById('feedbackTitle');
+      if (titulo) titulo.textContent = '¿Quieres dejar tu opinión?';
+    })
+    .catch(() => { /* sin opiniones: se muestra solo la invitación */ });
 })();
