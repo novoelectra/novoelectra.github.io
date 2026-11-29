@@ -263,3 +263,106 @@ window.addEventListener('scroll', () => {
 });
 
 console.log('✅ Script.js inicializado correctamente');
+// ============================================
+// GALERÍA DE TRABAJOS + VISOR
+// ============================================
+(function () {
+  const grid = document.querySelector('.works-grid');
+  if (!grid) return;
+
+  const items = Array.from(grid.querySelectorAll('.work'));
+  const filters = document.querySelectorAll('.works-filter');
+  const countEl = document.querySelector('.works-count');
+  if (countEl) countEl.textContent = items.length;
+
+  items.forEach(item => {
+    item.tabIndex = 0;
+    item.setAttribute('role', 'button');
+  });
+
+  filters.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.filter;
+      grid.classList.toggle('filtered', f !== 'todos');
+      filters.forEach(b => {
+        b.classList.toggle('active', b === btn);
+        b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+      });
+      items.forEach(item => {
+        const show = f === 'todos' || item.dataset.cat === f;
+        item.classList.toggle('is-hidden', !show);
+        if (show) {
+          item.style.animation = 'none';
+          void item.offsetWidth;
+          item.style.animation = '';
+        }
+      });
+    });
+  });
+
+  // Visor
+  const lb = document.getElementById('lightbox');
+  const lbImg = lb.querySelector('.lightbox-img');
+  const lbCap = lb.querySelector('.lightbox-caption');
+  let visible = [];
+  let index = 0;
+  let lastFocus = null;
+
+  function show(i) {
+    index = (i + visible.length) % visible.length;
+    const img = visible[index].querySelector('img');
+    lbImg.src = img.dataset.full || img.src;
+    lbImg.alt = img.alt;
+    lbCap.textContent = visible[index].querySelector('figcaption').textContent;
+    const n = document.createElement('span');
+    n.textContent = (index + 1) + ' / ' + visible.length;
+    lbCap.appendChild(n);
+  }
+
+  function open(item) {
+    visible = items.filter(it => !it.classList.contains('is-hidden'));
+    lastFocus = item;
+    show(visible.indexOf(item));
+    lb.classList.add('open');
+    lb.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('lightbox-open');
+    lb.querySelector('.lightbox-close').focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    lb.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('lightbox-open');
+    lbImg.removeAttribute('src');
+    if (lastFocus) lastFocus.focus();
+  }
+
+  items.forEach(item => {
+    item.addEventListener('click', () => open(item));
+    item.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(item); }
+    });
+  });
+
+  lb.querySelector('.lightbox-close').addEventListener('click', close);
+  lb.querySelector('.prev').addEventListener('click', e => { e.stopPropagation(); show(index - 1); });
+  lb.querySelector('.next').addEventListener('click', e => { e.stopPropagation(); show(index + 1); });
+  lb.addEventListener('click', e => { if (e.target === lb) close(); });
+
+  document.addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(index - 1);
+    if (e.key === 'ArrowRight') show(index + 1);
+  });
+
+  // Deslizar en el móvil
+  let startX = null;
+  lb.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', e => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
+    startX = null;
+  });
+})();
