@@ -31,11 +31,13 @@ const navMenu = document.querySelector('.nav-menu');
 if (hamburger && navMenu) {
   hamburger.addEventListener('click', () => {
     navMenu.classList.toggle('active');
+    document.body.classList.toggle('menu-open', navMenu.classList.contains('active'));
   });
 
   document.querySelectorAll('.nav-menu a').forEach(link => {
     link.addEventListener('click', () => {
       navMenu.classList.remove('active');
+      document.body.classList.remove('menu-open');
     });
   });
 }

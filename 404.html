@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0E1B24">
+  <title>Página no encontrada | Novoelectra</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/marca/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .error-page {
+      min-height: 100vh;
+      background: var(--medianoche);
+      color: var(--nube);
+      display: flex;
+      align-items: center;
+      padding: 3rem 0;
+    }
+    .error-page img.error-logo { height: 52px; width: auto; display: block; margin-bottom: 4rem; }
+    .error-code {
+      font-family: var(--font-titulo);
+      font-style: italic;
+      font-weight: 700;
+      font-size: clamp(5rem, 18vw, 10rem);
+      line-height: 1;
+      color: var(--solar);
+    }
+    .error-page h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 1rem 0; }
+    .error-page p { color: var(--nube-70); font-weight: 300; font-size: 1.1rem; max-width: 520px; margin-bottom: 2.5rem; }
+    .error-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    @media (max-width: 640px) { .error-actions .btn { width: 100%; } }
+  </style>
+</head>
+<body>
+  <main class="error-page">
+    <div class="container">
+      <a href="/" aria-label="Ir al inicio de Novoelectra"><img src="/assets/marca/logo-solar.svg" alt="Novoelectra" class="error-logo"></a>
+      <div class="error-code">404</div>
+      <h1>Esta página no existe.</h1>
+      <p>Puede que el enlace esté mal escrito o que la página se haya movido. Desde el inicio encontrarás nuestros servicios, trabajos y contacto.</p>
+      <div class="error-actions">
+        <a href="/" class="btn btn-primary">Ir al inicio</a>
+        <a href="/tienda/" class="btn btn-ghost">Ver la tienda</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

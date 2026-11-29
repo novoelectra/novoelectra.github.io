@@ -277,7 +277,7 @@ button:focus-visible {
 .hero-photo {
     position: absolute;
     inset: 0;
-    background: url('assets/trabajos/trabajo-06.jpg') center 60% / cover no-repeat;
+    background: url('assets/trabajos/trabajo-06.webp') center 60% / cover no-repeat;
 }
 
 .hero-photo::after {
@@ -483,6 +483,120 @@ section {
     width: 7px;
     height: 7px;
     background: var(--electrico);
+}
+
+/* ============================================
+   CÓMO TRABAJAMOS
+   ============================================ */
+.process {
+    background: var(--blanco);
+}
+
+.process-steps {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 4px solid var(--medianoche);
+}
+
+.process-step {
+    padding: 2rem 1.75rem 0.5rem 0;
+    position: relative;
+}
+
+.process-step + .process-step {
+    padding-left: 1.75rem;
+    border-left: 1px solid var(--linea);
+}
+
+/* Marca de paso sobre la línea */
+.process-step::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 0;
+    width: 16px;
+    height: 16px;
+    background: var(--electrico);
+}
+
+.process-step + .process-step::before { left: 1.75rem; }
+
+.process-num {
+    display: block;
+    font-family: var(--font-titulo);
+    font-style: italic;
+    font-weight: 700;
+    font-size: 3rem;
+    line-height: 1;
+    color: var(--electrico);
+    margin-bottom: 1rem;
+}
+
+.process-step h3 {
+    font-size: 1.35rem;
+    color: var(--medianoche);
+    margin-bottom: 0.6rem;
+}
+
+.process-step p {
+    color: var(--texto-suave);
+    font-size: 0.97rem;
+}
+
+/* ============================================
+   BOTÓN FLOTANTE DE WHATSAPP
+   ============================================ */
+.wa-float {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 900;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.85rem 1.2rem;
+    background: var(--solar);
+    color: var(--medianoche);
+    border: 2px solid var(--medianoche);
+    border-radius: var(--radio);
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 10px 25px rgba(14, 27, 36, 0.35);
+    transition: var(--transition);
+}
+
+.wa-float svg {
+    width: 22px;
+    height: 22px;
+}
+
+.wa-float:hover {
+    background: var(--medianoche);
+    color: var(--solar);
+}
+
+body.lightbox-open .wa-float,
+body.menu-open .wa-float { display: none; }
+
+@media (max-width: 1024px) {
+    .process-steps { grid-template-columns: repeat(2, 1fr); }
+    .process-step:nth-child(3) { padding-left: 0; border-left: none; }
+    .process-step:nth-child(3)::before { left: 0; }
+    .process-step:nth-child(n+3) { border-top: 1px solid var(--linea); margin-top: 1.5rem; }
+}
+
+@media (max-width: 640px) {
+    .process-steps { grid-template-columns: 1fr; border-top: none; border-left: 4px solid var(--medianoche); }
+    .process-step,
+    .process-step + .process-step { padding: 0 0 2rem 1.75rem; border-left: none; border-top: none; margin-top: 0; }
+    .process-step::before,
+    .process-step + .process-step::before,
+    .process-step:nth-child(3)::before { top: 4px; left: -10px; }
+    .process-num { font-size: 2.2rem; margin-bottom: 0.5rem; }
+
+    .wa-float { right: 14px; bottom: 14px; padding: 0.85rem; }
+    .wa-float-text { display: none; }
 }
 
 /* ============================================
